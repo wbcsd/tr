@@ -1,7 +1,7 @@
 <!doctype html><html lang="en">
  <head>
   <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-  <title>Technical Specifications for PCF Data Exchange (Version 3.0.3)</title>
+  <title>Technical Specifications for PCF Data Exchange (Version 3.0.4)</title>
   <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
 <style data-fill-with="stylesheet">/******************************************************************************
  *                   Style sheet for the W3C specifications                   *
@@ -1490,7 +1490,7 @@ Possible extra rowspan handling
 </style>
   <meta content="Bikeshed version 97a1608be, updated Mon Feb 3 16:09:34 2025 -0800" name="generator">
   <link href="https://wbcsd.github.io/tr/data-exchange-protocol/latest/" rel="canonical">
-  <meta content="25d27d7227d7fe23ba6a481abc780a74afeb6858" name="revision">
+  <meta content="1e5089f76d40ab6d4c943eb21105daf397a2b341" name="revision">
   <meta content="dark light" name="color-scheme">
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -2174,16 +2174,16 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
 <body class="h-entry">
   <div class="head">
    <p data-fill-with="logo"></p>
-   <h1 class="p-name no-ref" id="title">Technical Specifications for PCF Data Exchange (Version 3.0.3)</h1>
+   <h1 class="p-name no-ref" id="title">Technical Specifications for PCF Data Exchange (Version 3.0.4)</h1>
    <h2 class="no-num no-toc no-ref heading settled" id="profile-and-date">Release</h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>This version:
-     <dd><a href="https://wbcsd.github.io/tr/2025/data-exchange-protocol-20251118/">https://wbcsd.github.io/tr/2025/data-exchange-protocol-20251118/</a>
+     <dd><a href="https://wbcsd.github.io/tr/2026/data-exchange-protocol-20261217/">https://wbcsd.github.io/tr/2026/data-exchange-protocol-20261217/</a>
      <dt>Latest published version:
      <dd><a href="https://wbcsd.github.io/tr/data-exchange-protocol/latest/">https://wbcsd.github.io/tr/data-exchange-protocol/latest/</a>
      <dt>Previous Versions:
-     <dd><a href="https://wbcsd.github.io/tr/2025/data-exchange-protocol-20250430/" rel="prev">https://wbcsd.github.io/tr/2025/data-exchange-protocol-20250430/</a>
+     <dd><a href="https://wbcsd.github.io/tr/2025/data-exchange-protocol-20251118/" rel="prev">https://wbcsd.github.io/tr/2025/data-exchange-protocol-20251118/</a>
      <dt>Feedback:
      <dd><span><a href="mailto:pact@wbcsd.org?subject=%5Bdata-exchange-protocol%5D%20YOUR%20TOPIC%20HERE">pact@wbcsd.org</a> with subject line “<kbd>[data-exchange-protocol] <i data-lt>… message topic …</i></kbd>”</span>
      <dd><a href="https://github.com/wbcsd/data-exchange-protocol/issues/">GitHub</a>
@@ -2269,16 +2269,22 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
       <li><a href="#product-classification-urns"><span class="secno">8.2</span> <span class="content">Product Classification URNs</span></a>
      </ol>
     <li>
-     <a href="#api-examples"><span class="secno">9</span> <span class="content">Examples</span></a>
+     <a href="#company-identifiers"><span class="secno">9</span> <span class="content">Company Identification</span></a>
      <ol class="toc">
-      <li><a href="#api-action-list-example"><span class="secno">9.1</span> <span class="content">Example Action ListFootprints</span></a>
-      <li><a href="#api-action-get-example"><span class="secno">9.2</span> <span class="content">Example Action GetFootprint</span></a>
-      <li><a href="#api-error-response-example"><span class="secno">9.3</span> <span class="content">Example Error Response</span></a>
-      <li><a href="#api-action-events-example"><span class="secno">9.4</span> <span class="content">Example Action Events</span></a>
+      <li><a href="#company-identifier-urns"><span class="secno">9.1</span> <span class="content">Company Identifier URNs</span></a>
+     </ol>
+    <li>
+     <a href="#api-examples"><span class="secno">10</span> <span class="content">Examples</span></a>
+     <ol class="toc">
+      <li><a href="#api-action-list-example"><span class="secno">10.1</span> <span class="content">Example Action ListFootprints</span></a>
+      <li><a href="#api-action-get-example"><span class="secno">10.2</span> <span class="content">Example Action GetFootprint</span></a>
+      <li><a href="#api-error-response-example"><span class="secno">10.3</span> <span class="content">Example Error Response</span></a>
+      <li><a href="#api-action-events-example"><span class="secno">10.4</span> <span class="content">Example Action Events</span></a>
      </ol>
     <li>
      <a href="#changelog"><span class="secno"></span> <span class="content">Appendix A: Changelog</span></a>
      <ol class="toc">
+      <li><a href="#changelog-3.0.4"><span class="secno"></span> <span class="content">Version 3.0.4 (December 17, 2026)</span></a>
       <li><a href="#changelog-3.0.3"><span class="secno"></span> <span class="content">Version 3.0.3 (November 18, 2025)</span></a>
       <li><a href="#changelog-3.0.2"><span class="secno"></span> <span class="content">Version 3.0.2 (July 18, 2025)</span></a>
       <li><a href="#changelog-3.0.1"><span class="secno"></span> <span class="content">Version 3.0.1 (Jun 12, 2025)</span></a>
@@ -4645,9 +4651,101 @@ ProductFootprint is declared as valid for use by a receiving <a data-link-type="
 </pre>
    </table>
    <p>These namespaces allow systems and standards to consistently identify and categorize products, making them useful in a variety of domains like supply chain management, retail, industrial procurement, and publication. If you’re working with a specific product categorization system, you may find these URNs particularly relevant for classification or reference purposes.</p>
-   <h2 class="heading settled" data-level="9" id="api-examples"><span class="secno">9. </span><span class="content">Examples</span><a class="self-link" href="#api-examples"></a></h2>
+   <h2 class="heading settled" data-level="9" id="company-identifiers"><span class="secno">9. </span><span class="content">Company Identification</span><a class="self-link" href="#company-identifiers"></a></h2>
    <div class="note" role="note">Non-normative</div>
-   <h3 class="heading settled" data-level="9.1" id="api-action-list-example"><span class="secno">9.1. </span><span class="content">Example Action ListFootprints</span><a class="self-link" href="#api-action-list-example"></a></h3>
+   <p>Each ProductFootprint must identify the company that is the <a data-link-type="dfn" href="#data-owner" id="ref-for-data-owner②①">data owner</a> through the <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-companyids" id="ref-for-element-attrdef-productfootprint-companyids">companyIds</a></code> property. Companies operate under many different identification schemes — tax registrations, regulatory identifiers, supply chain vendor codes — and trading partners do not always use the same schemes. Providing multiple identifiers increases the likelihood that a <a data-link-type="dfn" href="#data-recipient" id="ref-for-data-recipient②③">data recipient</a> can unambiguously match the <a data-link-type="dfn" href="#data-owner" id="ref-for-data-owner②②">data owner</a> to an entity in their own systems.</p>
+   <p>This section describes how company identifier URNs should be constructed, using well-known standards where available and a custom <code>pact</code> namespace as a fallback.</p>
+   <p>We recognize there are existing relevant namespaces and corresponding URN syntax specifications for identifying legal entities and organizations. These can either be IANA-registered namespaces or widely used industry standards. When company identification based on one or more of these standards is applicable, the corresponding namespaces should be used.</p>
+   <h3 class="heading settled" data-level="9.1" id="company-identifier-urns"><span class="secno">9.1. </span><span class="content">Company Identifier URNs</span><a class="self-link" href="#company-identifier-urns"></a></h3>
+   <p>Each CompanyId MUST be a URN as specified in <a data-link-type="biblio" href="#biblio-rfc8141" title="Uniform Resource Names (URNs)">[RFC8141]</a>. Accordingly, every URN conforms to the following syntax:</p>
+<pre>urn:namespace:namespace-specific-string
+</pre>
+   <p>In determining which URN namespace and corresponding syntax to use, the data owner SHOULD follow the reasoning below:</p>
+   <ol>
+    <li data-md>
+     <p>If an IANA-registered URN namespace exists and is applicable, this SHOULD be used. See <a href="https://www.iana.org/assignments/urn-namespaces/urn-namespaces.xhtml">IANA Registered Namespaces</a> for existing specifications.</p>
+    <li data-md>
+     <p>If a widely used URN schema exists and is applicable, this SHOULD be used, for example the LEI (Legal Entity Identifier) or GLN (Global Location Number).</p>
+    <li data-md>
+     <p>If the data owner wishes to use a company identifier for which an existing URN specification does not exist, the data owner SHOULD use the following format:</p>
+<pre>urn:pact:company:customcode:$identifier-type$:$id$
+</pre>
+     <ul>
+      <li data-md>
+       <p><code>urn:pact:company:customcode</code>: is the fixed sub-string to identify this as a custom PACT company code.</p>
+      <li data-md>
+       <p><code>$identifier-type$</code> defines the kind of company identifier being specified. This brings clarity to the recipient to understand what kind of identifier is provided.</p>
+      <li data-md>
+       <p><code>$id$</code> is the actual identifier value within this context.</p>
+     </ul>
+     <p>The following <code>$identifier-type$</code> values are recommended.</p>
+     <table class="data">
+      <thead>
+       <tr>
+        <td nowrap><code>$identifier-type$</code> 
+        <td>Description 
+        <td>Notes 
+      <tbody>
+       <tr>
+        <td><code>buyer-id</code> 
+        <td>A company code assigned to the <a data-link-type="dfn" href="#data-owner" id="ref-for-data-owner②③">data owner</a> by the <a data-link-type="dfn" href="#data-recipient" id="ref-for-data-recipient②④">data recipient</a> (buyer). 
+        <td>Use when the data recipient has issued a vendor or supplier code to identify the data owner in their systems. 
+       <tr>
+        <td><code>supplier-id</code> 
+        <td>A company code set by the <a data-link-type="dfn" href="#data-owner" id="ref-for-data-owner②④">data owner</a> (supplier) itself. 
+        <td>Use when the data owner uses their own internal code to identify themselves to trading partners. 
+     </table>
+     <p>This is a non-exhaustive list of <code>$identifier-type$</code>. Organizations may contact PACT to propose additional <code>$identifier-type$</code> values for consideration.</p>
+   </ol>
+   <h4 class="heading settled" data-level="9.1.1" id="examples①"><span class="secno">9.1.1. </span><span class="content">Examples</span><a class="self-link" href="#examples①"></a></h4>
+   <p>Below is a list of examples of <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-companyids" id="ref-for-element-attrdef-productfootprint-companyids①">companyIds</a></code> as used in the <code><a data-link-type="element" href="#elementdef-productfootprint" id="ref-for-elementdef-productfootprint①⑧">ProductFootprint</a></code> data type, clarifying the use of well-known and custom URN namespaces for identifying companies.</p>
+   <table class="data">
+    <thead>
+     <tr>
+      <td>Company ID type 
+      <td>Example 
+    <tbody>
+     <tr>
+      <td>LEI (Legal Entity Identifier) 
+      <td>
+        The Legal Entity Identifier (LEI) is a 20-character alphanumeric code based on <a data-link-type="biblio" href="#biblio-iso17442" title="ISO 17442-1:2020 Financial services — Legal entity identifier (LEI) — Part 1: Assignment">[ISO17442]</a>, uniquely identifying legally distinct entities. It is the globally preferred identifier for legal entities in regulatory and supply-chain contexts. See <a href="https://www.gleif.org/">gleif.org</a> 
+<pre class="language-json highlight"><c- p>[</c-><c- u>"urn:lei:5493001KJTIIGC8Y1R12"</c-><c- p>]</c->
+</pre>
+     <tr>
+      <td>DUNS Number 
+      <td>
+        The Data Universal Numbering System (DUNS) number is a nine-digit identifier assigned by Dun &amp; Bradstreet to uniquely identify a business entity. Widely used in procurement and supply-chain systems. See <a href="https://www.dnb.com/duns.html">dnb.com</a> 
+<pre class="language-json highlight"><c- p>[</c-><c- u>"urn:duns:123456789"</c-><c- p>]</c->
+</pre>
+     <tr>
+      <td>GS1 GLN (Global Location Number) 
+      <td>
+        The Global Location Number (GLN) is a GS1 identifier used to identify parties and locations in the supply chain. See <a href="https://www.gs1.org/standards/id-keys/gln">gs1.org</a> 
+<pre class="language-json highlight"><c- p>[</c-><c- u>"urn:gs1:gln:4000001000005"</c-><c- p>]</c->
+</pre>
+     <tr>
+      <td> Custom buyer-assigned code 
+      <td>
+        A vendor code assigned to the data owner by a trading partner (buyer), using the <code>pact</code> namespace. 
+<pre class="language-json highlight"><c- p>[</c-><c- u>"urn:pact:company:customcode:buyer-id:4321"</c-><c- p>]</c->
+</pre>
+     <tr>
+      <td> Custom supplier-own code 
+      <td>
+        The data owner’s own internal code by which they are known to trading partners, using the <code>pact</code> namespace. 
+<pre class="language-json highlight"><c- p>[</c-><c- u>"urn:pact:company:customcode:supplier-id:6789"</c-><c- p>]</c->
+</pre>
+     <tr>
+      <td>Combined 
+      <td>
+        A data owner may provide multiple identifiers. Here an organization identified by both an LEI and a buyer-assigned vendor code: 
+<pre class="language-json highlight"><c- p>[</c-><c- u>"urn:lei:5493001KJTIIGC8Y1R12"</c-><c- p>,</c->
+<c- u>"urn:pact:company:customcode:buyer-id:4321"</c-><c- p>]</c->
+</pre>
+   </table>
+   <h2 class="heading settled" data-level="10" id="api-examples"><span class="secno">10. </span><span class="content">Examples</span><a class="self-link" href="#api-examples"></a></h2>
+   <div class="note" role="note">Non-normative</div>
+   <h3 class="heading settled" data-level="10.1" id="api-action-list-example"><span class="secno">10.1. </span><span class="content">Example Action ListFootprints</span><a class="self-link" href="#api-action-list-example"></a></h3>
    <div class="example" id="example-81b11963">
     <a class="self-link" href="#example-81b11963"></a> 
     <p>Request:</p>
@@ -4752,7 +4850,7 @@ ProductFootprint is declared as valid for use by a receiving <a data-link-type="
 }
 </pre>
    </div>
-   <h3 class="heading settled" data-level="9.2" id="api-action-get-example"><span class="secno">9.2. </span><span class="content">Example Action GetFootprint</span><a class="self-link" href="#api-action-get-example"></a></h3>
+   <h3 class="heading settled" data-level="10.2" id="api-action-get-example"><span class="secno">10.2. </span><span class="content">Example Action GetFootprint</span><a class="self-link" href="#api-action-get-example"></a></h3>
    <div class="example" id="example-71240f2f">
     <a class="self-link" href="#example-71240f2f"></a> 
     <p>Request:</p>
@@ -4851,7 +4949,7 @@ ProductFootprint is declared as valid for use by a receiving <a data-link-type="
 <c- p>}</c->
 </pre>
    </div>
-   <h3 class="heading settled" data-level="9.3" id="api-error-response-example"><span class="secno">9.3. </span><span class="content">Example Error Response</span><a class="self-link" href="#api-error-response-example"></a></h3>
+   <h3 class="heading settled" data-level="10.3" id="api-error-response-example"><span class="secno">10.3. </span><span class="content">Example Error Response</span><a class="self-link" href="#api-error-response-example"></a></h3>
    <div class="example" id="example-391aa1d4">
     <a class="self-link" href="#example-391aa1d4"></a> 
     <p>Example request:</p>
@@ -4871,7 +4969,7 @@ ProductFootprint is declared as valid for use by a receiving <a data-link-type="
 <c- p>}</c->
 </pre>
    </div>
-   <h3 class="heading settled" data-level="9.4" id="api-action-events-example"><span class="secno">9.4. </span><span class="content">Example Action Events</span><a class="self-link" href="#api-action-events-example"></a></h3>
+   <h3 class="heading settled" data-level="10.4" id="api-action-events-example"><span class="secno">10.4. </span><span class="content">Example Action Events</span><a class="self-link" href="#api-action-events-example"></a></h3>
    <p>Example <strong>ProductFootprint.RequestCreated</strong></p>
    <div class="example" id="example-78503901">
     <a class="self-link" href="#example-78503901"></a> 
@@ -5009,6 +5107,12 @@ ProductFootprint is declared as valid for use by a receiving <a data-link-type="
 </pre>
    </div>
    <h2 class="heading settled" id="changelog"><span class="content">Appendix A: Changelog</span><a class="self-link" href="#changelog"></a></h2>
+   <h3 class="heading settled" id="changelog-3.0.4"><span class="content">Version 3.0.4 (December 17, 2026)</span><a class="self-link" href="#changelog-3.0.4"></a></h3>
+   <p>Patch release:</p>
+   <ul>
+    <li data-md>
+     <p>Added section on <a href="#company-identifiers">Company Identifiers</a></p>
+   </ul>
    <h3 class="heading settled" id="changelog-3.0.3"><span class="content">Version 3.0.3 (November 18, 2025)</span><a class="self-link" href="#changelog-3.0.3"></a></h3>
    <p>Patch release:</p>
    <ul>
@@ -5256,7 +5360,7 @@ ProductFootprint is declared as valid for use by a receiving <a data-link-type="
       <li data-md>
        <p>Added diagram with visual representation of asynchronous event processing workflow</p>
       <li data-md>
-       <p>Fixed <a href="#api-action-list-example">§ 9.1 Example Action ListFootprints</a>, <a href="#api-action-events-example">§ 9.4 Example Action Events</a>, <a href="#api-action-get-example">§ 9.2 Example Action GetFootprint</a>, and <a href="#exchanging-footprints">§ 6 Exchanging Footprints</a> by removing spurious <code>geographicScope</code> object</p>
+       <p>Fixed <a href="#api-action-list-example">§ 10.1 Example Action ListFootprints</a>, <a href="#api-action-events-example">§ 10.4 Example Action Events</a>, <a href="#api-action-get-example">§ 10.2 Example Action GetFootprint</a>, and <a href="#exchanging-footprints">§ 6 Exchanging Footprints</a> by removing spurious <code>geographicScope</code> object</p>
       <li data-md>
        <p>Fixed <code><a data-link-type="element-sub" href="#element-attrdef-carbonfootprint-dqi" id="ref-for-element-attrdef-carbonfootprint-dqi">dqi</a></code> value types in all examples</p>
       <li data-md>
@@ -5420,13 +5524,13 @@ based on the <code>/auth/token</code> syntax.</p>
     <li data-md>
      <p>support for data model extensions (<a href="#datamodelextension">§ 4.8 DataModelExtension</a>)</p>
     <li data-md>
-     <p>life cycle management of a <code><a data-link-type="element" href="#elementdef-productfootprint" id="ref-for-elementdef-productfootprint①⑧">ProductFootprint</a></code> (<a href="#lifecycle">§ 7 Product Footprint Lifecycle</a>)</p>
+     <p>life cycle management of a <code><a data-link-type="element" href="#elementdef-productfootprint" id="ref-for-elementdef-productfootprint①⑨">ProductFootprint</a></code> (<a href="#lifecycle">§ 7 Product Footprint Lifecycle</a>)</p>
    </ol>
    <h4 class="heading settled" id="changelog-2.0.0-data-model"><span class="content">Data Model Changes</span><a class="self-link" href="#changelog-2.0.0-data-model"></a></h4>
    <p>Overview of the changes to the data model compared with the data model version 1.0.1:</p>
    <ul>
     <li data-md>
-     <p>changes to data type <code><a data-link-type="element" href="#elementdef-productfootprint" id="ref-for-elementdef-productfootprint①⑨">ProductFootprint</a></code>:</p>
+     <p>changes to data type <code><a data-link-type="element" href="#elementdef-productfootprint" id="ref-for-elementdef-productfootprint②⓪">ProductFootprint</a></code>:</p>
     <li data-md>
      <p>properties <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-validityperiodstart" id="ref-for-element-attrdef-productfootprint-validityperiodstart②">validityPeriodStart</a></code> and <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-validityperiodend" id="ref-for-element-attrdef-productfootprint-validityperiodend②">validityPeriodEnd</a></code>: added</p>
     <li data-md>
@@ -5497,7 +5601,7 @@ based on the <code>/auth/token</code> syntax.</p>
         <li data-md>
          <p>Additional operators: <code>eq</code>, <code>lt</code>, <code>le</code>, <code>gt</code>, <code>and</code>, <code>any</code></p>
         <li data-md>
-         <p>Additional properties: <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-created" id="ref-for-element-attrdef-productfootprint-created">created</a></code>, <code>ProductFootprint/updated</code>, <code>ProductFootprint/productCategoryCpc</code>, <code><a data-link-type="element-sub" href="#element-attrdef-carbonfootprint-geographycountry" id="ref-for-element-attrdef-carbonfootprint-geographycountry⑤">geographyCountry</a></code>, <code><a data-link-type="element-sub" href="#element-attrdef-carbonfootprint-referenceperiodstart" id="ref-for-element-attrdef-carbonfootprint-referenceperiodstart④">referencePeriodStart</a></code>, <code><a data-link-type="element-sub" href="#element-attrdef-carbonfootprint-referenceperiodend" id="ref-for-element-attrdef-carbonfootprint-referenceperiodend①①">referencePeriodEnd</a></code>, <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-companyids" id="ref-for-element-attrdef-productfootprint-companyids">companyIds</a></code>, <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-productids" id="ref-for-element-attrdef-productfootprint-productids②">productIds</a></code>.</p>
+         <p>Additional properties: <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-created" id="ref-for-element-attrdef-productfootprint-created">created</a></code>, <code>ProductFootprint/updated</code>, <code>ProductFootprint/productCategoryCpc</code>, <code><a data-link-type="element-sub" href="#element-attrdef-carbonfootprint-geographycountry" id="ref-for-element-attrdef-carbonfootprint-geographycountry⑤">geographyCountry</a></code>, <code><a data-link-type="element-sub" href="#element-attrdef-carbonfootprint-referenceperiodstart" id="ref-for-element-attrdef-carbonfootprint-referenceperiodstart④">referencePeriodStart</a></code>, <code><a data-link-type="element-sub" href="#element-attrdef-carbonfootprint-referenceperiodend" id="ref-for-element-attrdef-carbonfootprint-referenceperiodend①①">referencePeriodEnd</a></code>, <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-companyids" id="ref-for-element-attrdef-productfootprint-companyids②">companyIds</a></code>, <code><a data-link-type="element-sub" href="#element-attrdef-productfootprint-productids" id="ref-for-element-attrdef-productfootprint-productids②">productIds</a></code>.</p>
        </ul>
       <li data-md>
        <p>Addition of alternative <a data-link-type="dfn" href="#action-listfootprints①" id="ref-for-action-listfootprints①③">Action ListFootprints</a> response <code>HttpStatusCode</code> 202, and pull-based request/response semantics</p>
@@ -5539,7 +5643,7 @@ based on the <code>/auth/token</code> syntax.</p>
        <p>addition of list of example situations when an error response is returned</p>
      </ul>
     <li data-md>
-     <p>Addition of Section <a href="#api-error-response-example">§ 9.3 Example Error Response</a></p>
+     <p>Addition of Section <a href="#api-error-response-example">§ 10.3 Example Error Response</a></p>
     <li data-md>
      <p>Addition of term <a data-link-type="dfn" href="#interoperable" id="ref-for-interoperable②">interoperable</a> to section <a href="#terminology">§ 2 Terminology</a>, plus linking to in respective sections</p>
     <li data-md>
@@ -5824,6 +5928,8 @@ based on the <code>/auth/token</code> syntax.</p>
    <dd><a href="https://wbcsd.github.io/data-model-extensions/spec/"><cite>Technical Specification for Data Model Extensions</cite></a>. LS. URL: <a href="https://wbcsd.github.io/data-model-extensions/spec/">https://wbcsd.github.io/data-model-extensions/spec/</a>
    <dt id="biblio-extensions-guidance">[EXTENSIONS-GUIDANCE]
    <dd><a href="https://wbcsd.github.io/data-model-extensions/guidance/"><cite>Guidance and Criteria Catalog for Pathfinder Data Model Extensions</cite></a>. LS. URL: <a href="https://wbcsd.github.io/data-model-extensions/guidance/">https://wbcsd.github.io/data-model-extensions/guidance/</a>
+   <dt id="biblio-iso17442">[ISO17442]
+   <dd><a href="https://www.iso.org/standard/78829.html"><cite>ISO 17442-1:2020 Financial services — Legal entity identifier (LEI) — Part 1: Assignment</cite></a>. IS. URL: <a href="https://www.iso.org/standard/78829.html">https://www.iso.org/standard/78829.html</a>
    <dt id="biblio-iso8601-1">[ISO8601-1]
    <dd><a href="https://www.iso.org/standard/70907.html"><cite>Date and time — Representations for information interchange — Part 1: Basic rules. ISO 8601-1:2019.</cite></a>. 2019. ISO 8601-1:2019. URL: <a href="https://www.iso.org/standard/70907.html">https://www.iso.org/standard/70907.html</a>
    <dt id="biblio-openapi">[OpenAPI]
@@ -6058,8 +6164,8 @@ let dfnPanelData = {
 "action-getfootprint①": {"dfnID":"action-getfootprint\u2460","dfnText":"Action GetFootprint","external":false,"refSections":[{"refs":[{"id":"ref-for-action-getfootprint\u2460"}],"title":"5.8.4. Published Event"},{"refs":[{"id":"ref-for-action-getfootprint\u2460\u2460"}],"title":"Version 2.2.0 (Apr 10, 2024)"}],"url":"#action-getfootprint\u2460"},
 "action-listfootprints①": {"dfnID":"action-listfootprints\u2460","dfnText":"Action ListFootprints","external":false,"refSections":[{"refs":[{"id":"ref-for-action-listfootprints\u2460"}],"title":"5.2. Host System"},{"refs":[{"id":"ref-for-action-listfootprints\u2460\u2460"}],"title":"Version 2.2.0 (Apr 10, 2024)"},{"refs":[{"id":"ref-for-action-listfootprints\u2460\u2461"},{"id":"ref-for-action-listfootprints\u2460\u2462"}],"title":"API Changes"}],"url":"#action-listfootprints\u2460"},
 "data-model-extension": {"dfnID":"data-model-extension","dfnText":"Data Model Extension","external":false,"refSections":[{"refs":[{"id":"ref-for-data-model-extension"}],"title":"4.1. Introduction"},{"refs":[{"id":"ref-for-data-model-extension\u2460"}],"title":"4.6. ProductFootprint"}],"url":"#data-model-extension"},
-"data-owner": {"dfnID":"data-owner","dfnText":"Data owner","external":false,"refSections":[{"refs":[{"id":"ref-for-data-owner"},{"id":"ref-for-data-owner\u2460"}],"title":"4.1. Introduction"},{"refs":[{"id":"ref-for-data-owner\u2461"},{"id":"ref-for-data-owner\u2462"},{"id":"ref-for-data-owner\u2463"}],"title":"4.6. ProductFootprint"},{"refs":[{"id":"ref-for-data-owner\u2464"},{"id":"ref-for-data-owner\u2465"},{"id":"ref-for-data-owner\u2466"}],"title":"5.2. Host System"},{"refs":[{"id":"ref-for-data-owner\u2467"},{"id":"ref-for-data-owner\u2468"}],"title":"5.6. Action ListFootprints"},{"refs":[{"id":"ref-for-data-owner\u2460\u24ea"},{"id":"ref-for-data-owner\u2460\u2460"}],"title":"5.8. Action Events"},{"refs":[{"id":"ref-for-data-owner\u2460\u2461"}],"title":"5.8.2. Request Fulfilled Event"},{"refs":[{"id":"ref-for-data-owner\u2460\u2462"}],"title":"5.8.3. Request Rejected Event"},{"refs":[{"id":"ref-for-data-owner\u2460\u2463"},{"id":"ref-for-data-owner\u2460\u2464"}],"title":"5.8.4. Published Event"},{"refs":[{"id":"ref-for-data-owner\u2460\u2465"}],"title":"6.2. Asynchronous Exchange"},{"refs":[{"id":"ref-for-data-owner\u2460\u2466"},{"id":"ref-for-data-owner\u2460\u2467"}],"title":"7.1. Introduction"},{"refs":[{"id":"ref-for-data-owner\u2460\u2468"}],"title":"8. Product Identification and Classification"},{"refs":[{"id":"ref-for-data-owner\u2461\u24ea"}],"title":"8.1. Product Identifier URN\u2019s"}],"url":"#data-owner"},
-"data-recipient": {"dfnID":"data-recipient","dfnText":"Data recipient","external":false,"refSections":[{"refs":[{"id":"ref-for-data-recipient"}],"title":"3. Conformance"},{"refs":[{"id":"ref-for-data-recipient\u2460"}],"title":"4.1. Introduction"},{"refs":[{"id":"ref-for-data-recipient\u2461"},{"id":"ref-for-data-recipient\u2462"}],"title":"4.6. ProductFootprint"},{"refs":[{"id":"ref-for-data-recipient\u2463"}],"title":"4.6.1. Properties"},{"refs":[{"id":"ref-for-data-recipient\u2464"},{"id":"ref-for-data-recipient\u2465"},{"id":"ref-for-data-recipient\u2466"},{"id":"ref-for-data-recipient\u2467"}],"title":"5.2. Host System"},{"refs":[{"id":"ref-for-data-recipient\u2468"}],"title":"5.6. Action ListFootprints"},{"refs":[{"id":"ref-for-data-recipient\u2460\u24ea"},{"id":"ref-for-data-recipient\u2460\u2460"}],"title":"5.6.1. Pagination"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2461"},{"id":"ref-for-data-recipient\u2460\u2462"}],"title":"5.8. Action Events"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2463"}],"title":"5.8.2. Request Fulfilled Event"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2464"}],"title":"5.8.3. Request Rejected Event"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2465"},{"id":"ref-for-data-recipient\u2460\u2466"}],"title":"5.8.4. Published Event"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2467"}],"title":"6.2. Asynchronous Exchange"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2468"}],"title":"7.1. Introduction"},{"refs":[{"id":"ref-for-data-recipient\u2461\u24ea"}],"title":"7.3. Validity Period"},{"refs":[{"id":"ref-for-data-recipient\u2461\u2460"}],"title":"8. Product Identification and Classification"},{"refs":[{"id":"ref-for-data-recipient\u2461\u2461"}],"title":"8.1. Product Identifier URN\u2019s"}],"url":"#data-recipient"},
+"data-owner": {"dfnID":"data-owner","dfnText":"Data owner","external":false,"refSections":[{"refs":[{"id":"ref-for-data-owner"},{"id":"ref-for-data-owner\u2460"}],"title":"4.1. Introduction"},{"refs":[{"id":"ref-for-data-owner\u2461"},{"id":"ref-for-data-owner\u2462"},{"id":"ref-for-data-owner\u2463"}],"title":"4.6. ProductFootprint"},{"refs":[{"id":"ref-for-data-owner\u2464"},{"id":"ref-for-data-owner\u2465"},{"id":"ref-for-data-owner\u2466"}],"title":"5.2. Host System"},{"refs":[{"id":"ref-for-data-owner\u2467"},{"id":"ref-for-data-owner\u2468"}],"title":"5.6. Action ListFootprints"},{"refs":[{"id":"ref-for-data-owner\u2460\u24ea"},{"id":"ref-for-data-owner\u2460\u2460"}],"title":"5.8. Action Events"},{"refs":[{"id":"ref-for-data-owner\u2460\u2461"}],"title":"5.8.2. Request Fulfilled Event"},{"refs":[{"id":"ref-for-data-owner\u2460\u2462"}],"title":"5.8.3. Request Rejected Event"},{"refs":[{"id":"ref-for-data-owner\u2460\u2463"},{"id":"ref-for-data-owner\u2460\u2464"}],"title":"5.8.4. Published Event"},{"refs":[{"id":"ref-for-data-owner\u2460\u2465"}],"title":"6.2. Asynchronous Exchange"},{"refs":[{"id":"ref-for-data-owner\u2460\u2466"},{"id":"ref-for-data-owner\u2460\u2467"}],"title":"7.1. Introduction"},{"refs":[{"id":"ref-for-data-owner\u2460\u2468"}],"title":"8. Product Identification and Classification"},{"refs":[{"id":"ref-for-data-owner\u2461\u24ea"}],"title":"8.1. Product Identifier URN\u2019s"},{"refs":[{"id":"ref-for-data-owner\u2461\u2460"},{"id":"ref-for-data-owner\u2461\u2461"}],"title":"9. Company Identification"},{"refs":[{"id":"ref-for-data-owner\u2461\u2462"},{"id":"ref-for-data-owner\u2461\u2463"}],"title":"9.1. Company Identifier URNs"}],"url":"#data-owner"},
+"data-recipient": {"dfnID":"data-recipient","dfnText":"Data recipient","external":false,"refSections":[{"refs":[{"id":"ref-for-data-recipient"}],"title":"3. Conformance"},{"refs":[{"id":"ref-for-data-recipient\u2460"}],"title":"4.1. Introduction"},{"refs":[{"id":"ref-for-data-recipient\u2461"},{"id":"ref-for-data-recipient\u2462"}],"title":"4.6. ProductFootprint"},{"refs":[{"id":"ref-for-data-recipient\u2463"}],"title":"4.6.1. Properties"},{"refs":[{"id":"ref-for-data-recipient\u2464"},{"id":"ref-for-data-recipient\u2465"},{"id":"ref-for-data-recipient\u2466"},{"id":"ref-for-data-recipient\u2467"}],"title":"5.2. Host System"},{"refs":[{"id":"ref-for-data-recipient\u2468"}],"title":"5.6. Action ListFootprints"},{"refs":[{"id":"ref-for-data-recipient\u2460\u24ea"},{"id":"ref-for-data-recipient\u2460\u2460"}],"title":"5.6.1. Pagination"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2461"},{"id":"ref-for-data-recipient\u2460\u2462"}],"title":"5.8. Action Events"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2463"}],"title":"5.8.2. Request Fulfilled Event"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2464"}],"title":"5.8.3. Request Rejected Event"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2465"},{"id":"ref-for-data-recipient\u2460\u2466"}],"title":"5.8.4. Published Event"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2467"}],"title":"6.2. Asynchronous Exchange"},{"refs":[{"id":"ref-for-data-recipient\u2460\u2468"}],"title":"7.1. Introduction"},{"refs":[{"id":"ref-for-data-recipient\u2461\u24ea"}],"title":"7.3. Validity Period"},{"refs":[{"id":"ref-for-data-recipient\u2461\u2460"}],"title":"8. Product Identification and Classification"},{"refs":[{"id":"ref-for-data-recipient\u2461\u2461"}],"title":"8.1. Product Identifier URN\u2019s"},{"refs":[{"id":"ref-for-data-recipient\u2461\u2462"}],"title":"9. Company Identification"},{"refs":[{"id":"ref-for-data-recipient\u2461\u2463"}],"title":"9.1. Company Identifier URNs"}],"url":"#data-recipient"},
 "element-attrdef-carbonfootprint-aircraftghgemissions": {"dfnID":"element-attrdef-carbonfootprint-aircraftghgemissions","dfnText":"aircraftGhgEmissions","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-carbonfootprint-aircraftghgemissions"}],"title":"Version 2.2.1 (June 24, 2024)"},{"refs":[{"id":"ref-for-element-attrdef-carbonfootprint-aircraftghgemissions\u2460"}],"title":"Data Model Changes"}],"url":"#element-attrdef-carbonfootprint-aircraftghgemissions"},
 "element-attrdef-carbonfootprint-allocationrulesdescription": {"dfnID":"element-attrdef-carbonfootprint-allocationrulesdescription","dfnText":"allocationRulesDescription","external":false,"refSections":[],"url":"#element-attrdef-carbonfootprint-allocationrulesdescription"},
 "element-attrdef-carbonfootprint-biogeniccarboncontent": {"dfnID":"element-attrdef-carbonfootprint-biogeniccarboncontent","dfnText":"biogenicCarbonContent","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-carbonfootprint-biogeniccarboncontent"}],"title":"Version 2.0.1 (Oct 26, 2023)"}],"url":"#element-attrdef-carbonfootprint-biogeniccarboncontent"},
@@ -6127,7 +6233,7 @@ let dfnPanelData = {
 "element-attrdef-listfootprints-validbefore": {"dfnID":"element-attrdef-listfootprints-validbefore","dfnText":"validBefore","external":false,"refSections":[],"url":"#element-attrdef-listfootprints-validbefore"},
 "element-attrdef-listfootprints-validon": {"dfnID":"element-attrdef-listfootprints-validon","dfnText":"validOn","external":false,"refSections":[],"url":"#element-attrdef-listfootprints-validon"},
 "element-attrdef-productfootprint-comment": {"dfnID":"element-attrdef-productfootprint-comment","dfnText":"comment","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-productfootprint-comment"}],"title":"Version 2.2.0 (Apr 10, 2024)"}],"url":"#element-attrdef-productfootprint-comment"},
-"element-attrdef-productfootprint-companyids": {"dfnID":"element-attrdef-productfootprint-companyids","dfnText":"companyIds","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-productfootprint-companyids"}],"title":"API Changes"}],"url":"#element-attrdef-productfootprint-companyids"},
+"element-attrdef-productfootprint-companyids": {"dfnID":"element-attrdef-productfootprint-companyids","dfnText":"companyIds","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-productfootprint-companyids"}],"title":"9. Company Identification"},{"refs":[{"id":"ref-for-element-attrdef-productfootprint-companyids\u2460"}],"title":"9.1.1. Examples"},{"refs":[{"id":"ref-for-element-attrdef-productfootprint-companyids\u2461"}],"title":"API Changes"}],"url":"#element-attrdef-productfootprint-companyids"},
 "element-attrdef-productfootprint-companyname": {"dfnID":"element-attrdef-productfootprint-companyname","dfnText":"companyName","external":false,"refSections":[],"url":"#element-attrdef-productfootprint-companyname"},
 "element-attrdef-productfootprint-created": {"dfnID":"element-attrdef-productfootprint-created","dfnText":"created","external":false,"refSections":[{"refs":[{"id":"ref-for-element-attrdef-productfootprint-created"}],"title":"API Changes"}],"url":"#element-attrdef-productfootprint-created"},
 "element-attrdef-productfootprint-extensions": {"dfnID":"element-attrdef-productfootprint-extensions","dfnText":"extensions","external":false,"refSections":[],"url":"#element-attrdef-productfootprint-extensions"},
@@ -6155,7 +6261,7 @@ let dfnPanelData = {
 "elementdef-dataqualityindicators": {"dfnID":"elementdef-dataqualityindicators","dfnText":"DataQualityIndicators","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-dataqualityindicators"}],"title":"4.7.2. Properties"},{"refs":[{"id":"ref-for-elementdef-dataqualityindicators\u2460"}],"title":"Version 2.2.1 (June 24, 2024)"},{"refs":[{"id":"ref-for-elementdef-dataqualityindicators\u2461"}],"title":"Version 2.0.0 (Feb 20, 2023)"},{"refs":[{"id":"ref-for-elementdef-dataqualityindicators\u2462"}],"title":"Data Model Changes"}],"url":"#elementdef-dataqualityindicators"},
 "elementdef-emissionfactorsource": {"dfnID":"elementdef-emissionfactorsource","dfnText":"EmissionFactorSource","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-emissionfactorsource"}],"title":"4.7.2. Properties"}],"url":"#elementdef-emissionfactorsource"},
 "elementdef-error": {"dfnID":"elementdef-error","dfnText":"Error","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-error"},{"id":"ref-for-elementdef-error\u2460"}],"title":"5.4. Error Handling"},{"refs":[{"id":"ref-for-elementdef-error\u2461"},{"id":"ref-for-elementdef-error\u2462"},{"id":"ref-for-elementdef-error\u2463"},{"id":"ref-for-elementdef-error\u2464"}],"title":"5.6.4. Responses"},{"refs":[{"id":"ref-for-elementdef-error\u2465"},{"id":"ref-for-elementdef-error\u2466"},{"id":"ref-for-elementdef-error\u2467"},{"id":"ref-for-elementdef-error\u2468"},{"id":"ref-for-elementdef-error\u2460\u24ea"}],"title":"5.7.2. Responses"},{"refs":[{"id":"ref-for-elementdef-error\u2460\u2460"}],"title":"5.8.3. Request Rejected Event"},{"refs":[{"id":"ref-for-elementdef-error\u2460\u2461"},{"id":"ref-for-elementdef-error\u2460\u2462"},{"id":"ref-for-elementdef-error\u2460\u2463"},{"id":"ref-for-elementdef-error\u2460\u2464"}],"title":"5.8.5. Responses"}],"url":"#elementdef-error"},
-"elementdef-productfootprint": {"dfnID":"elementdef-productfootprint","dfnText":"ProductFootprint","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-productfootprint"}],"title":"2. Terminology"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460"},{"id":"ref-for-elementdef-productfootprint\u2461"}],"title":"4.1. Introduction"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2462"}],"title":"4.6. ProductFootprint"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2463"},{"id":"ref-for-elementdef-productfootprint\u2464"}],"title":"5.6.4. Responses"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2465"},{"id":"ref-for-elementdef-productfootprint\u2466"}],"title":"5.7.2. Responses"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2467"}],"title":"5.8.2. Request Fulfilled Event"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2468"}],"title":"6.1.1. Getting a single PCF"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u24ea"}],"title":"6.1.2. Getting multiple PCFs"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2460"},{"id":"ref-for-elementdef-productfootprint\u2460\u2461"}],"title":"7.1. Introduction"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2462"},{"id":"ref-for-elementdef-productfootprint\u2460\u2463"},{"id":"ref-for-elementdef-productfootprint\u2460\u2464"}],"title":"7.2. Change Definition and Handling"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2465"}],"title":"7.2.3. Obsolete Properties"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2466"}],"title":"8.1.1. Examples"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2467"}],"title":"Version 2.0.0 (Feb 20, 2023)"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2468"}],"title":"Data Model Changes"}],"url":"#elementdef-productfootprint"},
+"elementdef-productfootprint": {"dfnID":"elementdef-productfootprint","dfnText":"ProductFootprint","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-productfootprint"}],"title":"2. Terminology"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460"},{"id":"ref-for-elementdef-productfootprint\u2461"}],"title":"4.1. Introduction"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2462"}],"title":"4.6. ProductFootprint"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2463"},{"id":"ref-for-elementdef-productfootprint\u2464"}],"title":"5.6.4. Responses"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2465"},{"id":"ref-for-elementdef-productfootprint\u2466"}],"title":"5.7.2. Responses"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2467"}],"title":"5.8.2. Request Fulfilled Event"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2468"}],"title":"6.1.1. Getting a single PCF"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u24ea"}],"title":"6.1.2. Getting multiple PCFs"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2460"},{"id":"ref-for-elementdef-productfootprint\u2460\u2461"}],"title":"7.1. Introduction"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2462"},{"id":"ref-for-elementdef-productfootprint\u2460\u2463"},{"id":"ref-for-elementdef-productfootprint\u2460\u2464"}],"title":"7.2. Change Definition and Handling"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2465"}],"title":"7.2.3. Obsolete Properties"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2466"}],"title":"8.1.1. Examples"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2467"}],"title":"9.1.1. Examples"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2460\u2468"}],"title":"Version 2.0.0 (Feb 20, 2023)"},{"refs":[{"id":"ref-for-elementdef-productfootprint\u2461\u24ea"}],"title":"Data Model Changes"}],"url":"#elementdef-productfootprint"},
 "elementdef-productorsectorspecificrule": {"dfnID":"elementdef-productorsectorspecificrule","dfnText":"ProductOrSectorSpecificRule","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-productorsectorspecificrule"}],"title":"4.7.2. Properties"}],"url":"#elementdef-productorsectorspecificrule"},
 "elementdef-verification": {"dfnID":"elementdef-verification","dfnText":"Verification","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-verification"},{"id":"ref-for-elementdef-verification\u2460"}],"title":"4.7.2. Properties"}],"url":"#elementdef-verification"},
 "ghg": {"dfnID":"ghg","dfnText":"GHG","external":false,"refSections":[{"refs":[{"id":"ref-for-ghg"}],"title":"4.7.2. Properties"}],"url":"#ghg"},
